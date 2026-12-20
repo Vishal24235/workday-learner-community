@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workday Integrations Explained: EIB, Core Connectors, Studio and Web Services | CloudCertification.io</title><meta name="description" content="When to use EIB, Core Connectors, Workday Studio, web services or RaaS, with a worked example, a comparison table and a learning path for beginners."><link rel="canonical" href="https://vishal24235.github.io/workday-learner-community/blog/workday-integration-guide.html">
+<meta property="og:title" content="Workday Integrations Explained: EIB, Core Connectors, Studio and Web Services | CloudCertification.io"><meta property="og:description" content="When to use EIB, Core Connectors, Workday Studio, web services or RaaS, with a worked example, a comparison table and a learning path for beginners."><meta property="og:type" content="website"><meta property="og:url" content="https://vishal24235.github.io/workday-learner-community/blog/workday-integration-guide.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Workday Integrations Explained: EIB, Core Connectors, Studio and Web Services", "description": "When to use EIB, Core Connectors, Workday Studio, web services or RaaS, with a worked example, a comparison table and a learning path for beginners.", "author": {"@type": "Organization", "name": "CloudCertification.io"}, "dateModified": "2026-12-20"}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937;line-height:1.7;background:#fff}
+a{color:#1d4ed8}header.top{border-bottom:1px solid #e5e7eb}.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;flex-wrap:wrap;gap:8px}
+.brand b{display:block;color:#0f172a}.brand small{color:#6b7280}nav a{margin-left:16px;font-size:15px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1d4ed8;margin-top:40px}
+h1{font-size:30px;line-height:1.25;color:#0f172a;margin:8px 0 12px}h2{font-size:22px;color:#0f172a;margin-top:40px}h3{font-size:18px;color:#0f172a;margin-bottom:4px}
+.lede{font-size:18px;color:#4b5563;border-bottom:1px solid #e5e7eb;padding-bottom:24px}
+.btn{display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}.btn.ghost{background:#fff;color:#1d4ed8;border:1px solid #1d4ed8;margin-left:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.filters button{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
+.filters button.on{background:#0f172a;color:#fff;border-color:#0f172a}#q{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+.card{border:1px solid #e5e7eb;border-radius:12px;padding:18px;display:flex;flex-direction:column}.card h3{margin:0 0 6px;font-size:17px}
+.card p{font-size:14.5px;color:#4b5563;margin:0 0 12px;flex:1}.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.tag{background:#eff6ff;color:#1d4ed8;border-radius:6px;padding:2px 8px;font-weight:600}.hrs{font-weight:700;color:#0f172a}
+.note{background:#fff7ed;border-left:4px solid #f59e0b;padding:12px 16px;border-radius:6px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #e5e7eb;padding:10px;text-align:left;vertical-align:top}th{background:#f8fafc}
+details{border:1px solid #e5e7eb;border-radius:8px;padding:12px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+.cta{background:#0f172a;color:#e5e7eb;border-radius:12px;padding:28px;margin:48px 0}.cta h2{color:#fff;margin-top:0}
+footer{border-top:1px solid #e5e7eb;color:#6b7280;font-size:13px;padding:24px 0 40px;margin-top:40px}</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><b>CloudCertification.io</b><small>Workday training · Learn · Practise · Get hired</small></div>
+<nav><a href="https://vishal24235.github.io/workday-learner-community/">All courses</a><a href="https://vishal24235.github.io/workday-learner-community/blog/workday-integration-guide.html">Guides</a><a href="https://vishal24235.github.io/workday-learner-community/#contact">Contact</a></nav></div></header><main class="wrap"><p class="eyebrow">Integrations & technical · Workday guide</p><h1>Workday Integrations Explained: EIB, Core Connectors, Studio and Web Services</h1>
+<p class="lede">Every Workday customer connects Workday to other systems: payroll providers, benefit carriers, identity tools, finance platforms. This guide explains the main integration tools, shows when each one fits, and walks through one example end to end.</p>
+<h2>Start with the problem, not the tool</h2><p>Beginners often ask "EIB or Studio?" before they know what the integration has to do. Write these down first:</p>
+<ul><li><b>Direction:</b> is data coming into Workday (inbound) or going out (outbound)?</li><li><b>Data:</b> which business objects and fields, and who owns them?</li>
+<li><b>Frequency and volume:</b> once, daily, real-time? Hundreds of rows or hundreds of thousands?</li><li><b>Format:</b> CSV, XML, JSON, a vendor-specific layout?</li>
+<li><b>Logic:</b> straight mapping, or lookups, conditions and multiple steps?</li><li><b>Failure plan:</b> who is alerted, and how are bad rows fixed and resent?</li></ul>
+<h2>The main options at a glance</h2><table><tr><th>Tool</th><th>Best for</th><th>Skill level</th></tr>
+<tr><td><b>EIB</b> (Enterprise Interface Builder)</td><td>Simple inbound loads from a spreadsheet template, and simple outbound files built from a report. No custom logic beyond basic transformation.</td><td>Beginner</td></tr>
+<tr><td><b>Core Connectors</b></td><td>Outbound feeds of worker changes to common targets (benefits, payroll, directories), where Workday already provides the change-detection logic.</td><td>Intermediate</td></tr>
+<tr><td><b>PECI</b></td><td>Sending effective-dated worker changes to a third-party payroll provider.</td><td>Intermediate</td></tr>
+<tr><td><b>Workday Studio</b></td><td>Complex integrations: multiple steps, lookups, branching, large data sets, custom transformations (XSLT, Java).</td><td>Advanced</td></tr>
+<tr><td><b>Web services & RaaS</b></td><td>Other systems calling Workday directly: SOAP/REST APIs, or a custom report exposed as a web service (Reports-as-a-Service).</td><td>Intermediate</td></tr></table>
+<h2>Worked example: a daily new-hire feed</h2><p>A company wants new hires sent every morning to its badge-access vendor as a CSV with employee ID, name, start date, location and manager.</p>
+<ol><li><b>Build the source report.</b> An advanced report on workers hired in the last day, with only the five fields the vendor is allowed to see.</li>
+<li><b>Choose the tool.</b> One report, one flat file, no branching: an outbound EIB is enough. Studio would add cost and nothing else.</li>
+<li><b>Transform.</b> Map report fields to the vendor's column order and date format.</li>
+<li><b>Deliver.</b> SFTP to the vendor's endpoint, credentials stored in Workday, never in the file name or report.</li>
+<li><b>Schedule and monitor.</b> Run daily, alert the integration owner on failure, and keep a reconciliation step for missed records.</li></ol>
+<p>If the vendor later wants terminations and transfers too, with only changed fields, that is the point to consider a Core Connector or Studio instead.</p>
+<p class="note">Integrations move sensitive worker and financial data. Practise only with synthetic data in an approved training environment, and send only the fields the receiving system is entitled to.</p>
+<h2>Skills to build first</h2><ul><li>Reading XML and JSON, and writing basic XPath.</li><li>Workday business objects, and building advanced reports.</li><li>Integration security: integration system users, security groups and secure delivery.</li><li>Error handling, logging and reconciliation.</li><li>Writing a clear integration design document.</li></ul>
+<h2>Suggested learning order</h2><p>HCM basics → reporting → EIB → Core Connectors and PECI → web services → Studio → Advanced Studio. Each step relies on the one before it.</p>
+<section class="cta"><h2>Learn this hands-on</h2><p>Our <b>Workday Integration (30 hours)</b> course covers EIB, Core Connectors, web services and RaaS with practical exercises. Continue with <b>Workday Studio (20 hours)</b> and <b>Advanced Studio (18 hours)</b>.</p>
+<p><a class="btn" href="https://vishal24235.github.io/workday-learner-community/#contact">Book a free demo class</a></p></section>
+<p><a href="https://vishal24235.github.io/workday-learner-community/">← Back to all Workday courses</a></p></main><footer><div class="wrap">© CloudCertification.io. Workday® is a registered trademark of Workday, Inc. This site offers independent training and is not affiliated with or endorsed by Workday, Inc.</div></footer></body></html>
